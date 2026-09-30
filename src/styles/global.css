@@ -9,12 +9,9 @@ html {
   background: var(--bg);
 }
 
-/* La cabecera es sticky solo en escritorio: los destinos de ancla no deben
-   quedar tapados por ella. */
-@media (min-width: 761px) {
-  html {
-    scroll-padding-top: calc(var(--header-height) + var(--space-4));
-  }
+/* La cabecera es sticky: los destinos de ancla no deben quedar tapados por ella. */
+html {
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
 }
 
 body {

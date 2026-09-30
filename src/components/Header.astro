@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import logoAmpa from '../assets/logo-ampa.jpeg';
+import IconMenu from './icons/IconMenu.astro';
+import IconClose from './icons/IconClose.astro';
 
 const currentPath = Astro.url.pathname;
 const isActive = (path: string) => currentPath === path || currentPath.startsWith(path + '/');
@@ -23,52 +25,71 @@ const navItems = [
         <span class="brand-sub">CEIP Jesús María · Jaén</span>
       </div>
     </a>
-    <nav aria-label="Navegación principal">
+
+    {/* Dos navs con los mismos enlaces: <details> cerrado oculta su contenido
+        también en escritorio, así que se muestra uno u otro según el ancho.
+        El oculto va con display:none y no se anuncia dos veces. */}
+    <nav class="desktop-nav" aria-label="Navegación principal">
       <ul>
         {navItems.map(item => (
           <li>
             <a
               href={item.href}
-              class:list={[{ active: isActive(item.href) || (item.href === '/' && currentPath === '/') }]}
+              class:list={[{ active: isActive(item.href) }]}
               aria-current={isActive(item.href) ? 'page' : undefined}
             >{item.label}</a>
           </li>
         ))}
       </ul>
     </nav>
+
+    <details class="mobile-menu">
+      <summary>
+        <span class="icon-open"><IconMenu /></span>
+        <span class="icon-close"><IconClose /></span>
+        <span class="sr-only">Menú</span>
+      </summary>
+      <nav class="mobile-nav" aria-label="Navegación principal">
+        <ul>
+          {navItems.map(item => (
+            <li>
+              <a
+                href={item.href}
+                class:list={[{ active: isActive(item.href) }]}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+              >{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
   </div>
 </header>
 
 <style>
   .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
     background: var(--white);
     border-bottom: 1px solid var(--line);
     padding: var(--space-4) 0;
   }
 
-  /* Sticky solo en escritorio: en móvil la cabecera apila logo y menú y
-     ocuparía demasiada pantalla. */
-  @media (min-width: 761px) {
+  /* Sombra al empezar a hacer scroll, sin JS. Donde no hay soporte queda
+     solo el borde inferior. */
+  @supports (animation-timeline: scroll()) {
     .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-
-    /* Sombra al empezar a hacer scroll, sin JS. Donde no hay soporte queda
-       solo el borde inferior. */
-    @supports (animation-timeline: scroll()) {
-      .site-header {
-        animation: header-shadow linear both;
-        animation-timeline: scroll();
-        animation-range: 0 40px;
-      }
+      animation: header-shadow linear both;
+      animation-timeline: scroll();
+      animation-range: 0 40px;
     }
   }
 
   @keyframes header-shadow {
     to { box-shadow: var(--shadow-md); }
   }
+
   .header-inner {
     display: flex;
     align-items: center;
@@ -79,6 +100,7 @@ const navItems = [
     display: flex;
     align-items: center;
     gap: var(--space-3);
+    min-width: 0;
     text-decoration: none;
     color: var(--ink);
   }
@@ -93,23 +115,72 @@ const navItems = [
   .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
   .brand-title { font-weight: 700; font-size: 1rem; }
   .brand-sub { color: var(--ink-soft); font-size: var(--fs-small); margin-top: 2px; }
-  nav ul { list-style: none; display: flex; gap: var(--space-5); }
-  nav a {
+
+  .desktop-nav ul { list-style: none; display: flex; gap: var(--space-5); }
+  .desktop-nav a {
     color: var(--ink);
     text-decoration: none;
     font-size: 0.9rem;
     padding: var(--space-1) 0;
     border-bottom: 2px solid transparent;
   }
-  nav a.active {
+  .desktop-nav a.active {
     color: var(--ampa-dark);
     font-weight: 700;
     border-bottom-color: var(--ampa-green);
   }
 
+  .mobile-menu { display: none; }
+
   @media (max-width: 760px) {
-    .header-inner { flex-direction: column; align-items: flex-start; }
-    nav ul { gap: var(--space-3); flex-wrap: wrap; }
+    .desktop-nav { display: none; }
     .brand-sub { display: none; }
+
+    .mobile-menu { display: block; flex-shrink: 0; }
+
+    .mobile-menu summary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      color: var(--ampa-dark);
+      cursor: pointer;
+      list-style: none;
+    }
+    .mobile-menu summary::-webkit-details-marker { display: none; }
+    .mobile-menu summary:hover { background: var(--bg-secondary); }
+    .icon-open, .icon-close { display: flex; }
+    .icon-close { display: none; }
+    .mobile-menu[open] .icon-open { display: none; }
+    .mobile-menu[open] .icon-close { display: flex; }
+
+    /* Panel superpuesto bajo la cabecera (el header sticky es su bloque
+       contenedor), en lugar de empujar el contenido. */
+    .mobile-nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      box-shadow: var(--shadow-md);
+    }
+    .mobile-nav ul { list-style: none; }
+    .mobile-nav li + li { border-top: 1px solid var(--line); }
+    .mobile-nav a {
+      display: block;
+      padding: var(--space-3) var(--container-pad-mobile);
+      color: var(--ink);
+      text-decoration: none;
+      border-left: 4px solid transparent;
+    }
+    .mobile-nav a.active {
+      color: var(--ampa-dark);
+      font-weight: 700;
+      background: var(--green-soft);
+      border-left-color: var(--ampa-green);
+    }
   }
 </style>
