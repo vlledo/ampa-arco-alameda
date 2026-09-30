@@ -5,7 +5,7 @@ shortDescription: Actividades por la tarde durante el curso escolar para infanti
 heroImage: ./cartel.jpeg
 heroImageAlt: Cartel de las actividades extraescolares del AMPA para el curso 26-27.
 formPdf: /servicios/extraescolares/formulario-extraescolares.pdf
-order: 2
+order: 1
 ---
 
 Las actividades extraescolares se desarrollan después del horario lectivo. La oferta para el curso 26-27 es la siguiente:
