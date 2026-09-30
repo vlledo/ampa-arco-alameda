@@ -45,6 +45,30 @@ const navItems = [
     border-bottom: 1px solid var(--line);
     padding: var(--space-4) 0;
   }
+
+  /* Sticky solo en escritorio: en móvil la cabecera apila logo y menú y
+     ocuparía demasiada pantalla. */
+  @media (min-width: 761px) {
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    /* Sombra al empezar a hacer scroll, sin JS. Donde no hay soporte queda
+       solo el borde inferior. */
+    @supports (animation-timeline: scroll()) {
+      .site-header {
+        animation: header-shadow linear both;
+        animation-timeline: scroll();
+        animation-range: 0 40px;
+      }
+    }
+  }
+
+  @keyframes header-shadow {
+    to { box-shadow: var(--shadow-md); }
+  }
   .header-inner {
     display: flex;
     align-items: center;

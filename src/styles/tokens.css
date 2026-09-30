@@ -48,6 +48,9 @@
   --container-pad: 28px;
   --container-pad-mobile: 16px;
   --breakpoint-md: 760px;
+  /* Alto de la cabecera fija en escritorio (padding 2×16 + logo 48 + borde 1).
+     Actualizar si cambia Header.astro. */
+  --header-height: 81px;
 
   /* Bordes y radios */
   --radius-sm: 6px;
