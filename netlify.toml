@@ -24,6 +24,12 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
+[[headers]]
+  for = "/asamblea-8oct/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    Cache-Control = "no-store"
+
 [[redirects]]
   from = "https://www.ampaarcodelaalameda.es/*"
   to = "https://ampaarcodelaalameda.es/:splat"
