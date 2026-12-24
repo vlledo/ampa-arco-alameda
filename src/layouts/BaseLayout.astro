@@ -18,6 +18,15 @@ const ogImageUrl = ogImage ? new URL(ogImage, siteUrl).toString() : defaultOg;
 <html lang="es">
   <head>
     <meta charset="utf-8" />
+    <!--
+      GitHub Pages no permite cabeceras HTTP propias: la CSP y la Referrer-Policy
+      van como <meta>. `frame-ancestors` no está soportado en <meta>, por eso no aparece.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'self'; form-action 'self'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>

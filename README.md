@@ -7,12 +7,12 @@ Sitio web del AMPA Arco de la Alameda del CEIP Jesús María (Jaén).
 - [Astro 6](https://astro.build) (sitio estático, sin JS en cliente)
 - TypeScript estricto
 - CSS variables + scoped styles por componente
-- Despliegue: Netlify
+- Despliegue: GitHub Pages (GitHub Actions)
 - Dominio: `ampaarcodelaalameda.es` (DonDominio)
 
 ## Requisitos
 
-- Node.js ≥ 20
+- Node.js ≥ 22.12
 - npm ≥ 10
 
 ## Desarrollo
@@ -77,8 +77,8 @@ Edita directamente `src/pages/<archivo>.astro` con el componente `PageContent`.
 
 ## Despliegue
 
-- `main` → producción en Netlify automática (cada `git push`).
-- Pull requests → preview en URL única.
+- `main` → producción en GitHub Pages automática (cada `git push`), vía `.github/workflows/deploy.yml`.
+- No hay previews por PR: revisa los cambios en local con `npm run build && npm run preview`.
 
 ## Accesibilidad
 
