@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /asamblea-8oct/
 
 Sitemap: https://ampaarcodelaalameda.es/sitemap-index.xml
