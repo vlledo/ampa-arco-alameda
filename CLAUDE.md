@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Proyecto
 
-Sitio web estático del AMPA Arco de la Alameda (CEIP Jesús María, Jaén). Astro 6, TypeScript estricto, sin JS en cliente, sin cookies ni analítica. Despliegue automático en Netlify desde `main`. Dominio en producción: `https://ampaarcodelaalameda.es/`.
+Sitio web estático del AMPA Arco de la Alameda (CEIP Jesús María, Jaén). Astro 6, TypeScript estricto, sin JS en cliente, sin cookies ni analítica. Despliegue automático en GitHub Pages (GitHub Actions) desde `main`. Dominio en producción: `https://ampaarcodelaalameda.es/`.
 
 ## Comandos
 
@@ -18,7 +18,7 @@ npx astro sync       # regenera tipos de las content collections (correr tras ca
 
 No hay test runner, ni linter, ni formatter configurados. La verificación es `astro build` (falla si un schema de content collection no valida).
 
-Node **≥ 22.12** es obligatorio (Astro 6 lo requiere). Fijado en `.nvmrc` y en `netlify.toml` (`NODE_VERSION = "22"`).
+Node **≥ 22.12** es obligatorio (Astro 6 lo requiere). Fijado en `.nvmrc` y en `.github/workflows/deploy.yml` (`node-version: 22`).
 
 ## Arquitectura
 
@@ -65,11 +65,13 @@ Son `.astro` puros en `src/pages/`. Para el contenido de cuerpo usan el componen
 - **Añadir un evento**: `src/content/events/<slug>/index.md` + `cartel.jpeg` en la misma carpeta. Si `featured: true` y `date` futura → aparece en portada.
 - **Añadir un servicio**: `src/content/services/<slug>/index.md`. Si hay PDF de inscripción → `public/servicios/<slug>/` y referencia desde `formPdf`. Si hay formulario online → `formUrl`.
 
-## Despliegue (Netlify)
+## Despliegue (GitHub Pages)
 
-- `main` → producción automática. PRs → preview URL.
-- `netlify.toml` define headers de seguridad (HSTS, CSP estricta, Permissions-Policy) y caching (`/_astro/*` immutable). Tocar la CSP con cuidado: el sitio actual no carga recursos externos, así que `default-src 'self'` funciona — añadir orígenes solo si se introduce contenido externo.
-- Redirect `www → apex` configurado en el mismo archivo.
+- `main` → producción automática vía `.github/workflows/deploy.yml` (`withastro/action` + `actions/deploy-pages`). Sin previews por PR.
+- `public/CNAME` contiene el dominio. El dominio personalizado y "Enforce HTTPS" se configuran en Settings → Pages del repo.
+- **GitHub Pages no permite cabeceras HTTP propias.** La CSP y la Referrer-Policy van como `<meta>` en `BaseLayout.astro` (`frame-ancestors` no funciona en `<meta>`). No hay control de caché. Tocar la CSP con cuidado: el sitio no carga recursos externos, así que `default-src 'self'` funciona — añadir orígenes solo si se introduce contenido externo.
+- Para ocultar a buscadores un fichero no-HTML (p. ej. un PDF en URL no enlazada) no hay `X-Robots-Tag`: usar `Disallow` en `public/robots.txt`. Las páginas HTML usan la prop `noIndex` del layout.
+- El redirect `www → apex` lo hace GitHub Pages solo si `www` tiene un CNAME a `vlledo.github.io`.
 
 ## Carpetas ignoradas por git
 
